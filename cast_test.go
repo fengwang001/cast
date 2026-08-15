@@ -1231,3 +1231,13 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToFloat64SliceE(t *testing.T) {
+	result, err := ToFloat64SliceE([]interface{}{1.1, 2.2, 3.3})
+	if err != nil {
+		t.Fatalf("ToFloat64SliceE([]interface{}): unexpected error %v", err)
+	}
+	if len(result) != 3 || result[0] != 1.1 || result[1] != 2.2 || result[2] != 3.3 {
+		t.Errorf("ToFloat64SliceE: expected [1.1 2.2 3.3], got %v", result)
+	}
+}
