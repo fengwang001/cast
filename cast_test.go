@@ -1270,3 +1270,13 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToUintSliceE(t *testing.T) {
+	result, err := ToUintSliceE([]interface{}{1, 2, 3})
+	if err != nil {
+		t.Fatalf("ToUintSliceE([]interface{}): unexpected error %v", err)
+	}
+	if len(result) != 3 || result[0] != 1 || result[1] != 2 || result[2] != 3 {
+		t.Errorf("ToUintSliceE: expected [1 2 3], got %v", result)
+	}
+}
