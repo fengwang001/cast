@@ -1208,3 +1208,13 @@ func TestToDurationE(t *testing.T) {
 		assert.Equal(t, test.expect, v, errmsg)
 	}
 }
+
+func TestToStringMapIntE(t *testing.T) {
+	result, err := ToStringMapIntE(map[string]interface{}{"a": 1, "b": 2})
+	if err != nil {
+		t.Fatalf("ToStringMapIntE: unexpected error %v", err)
+	}
+	if result["a"] != 1 || result["b"] != 2 {
+		t.Errorf("ToStringMapIntE: expected map[a:1 b:2], got %v", result)
+	}
+}
