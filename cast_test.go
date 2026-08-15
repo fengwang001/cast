@@ -1109,3 +1109,41 @@ func TestToDurationE(t *testing.T) {
 		assert.Equal(t, test.expect, v, errmsg)
 	}
 }
+
+func TestNegativeToUnsignedE(t *testing.T) {
+	// These should all return errors - negative values cannot be cast to unsigned types
+	negInputs := []interface{}{
+		int(-8), int8(-8), int16(-8), int32(-8), int64(-8),
+		float32(-8.31), float64(-8.31), "-8",
+	}
+
+	// ToUintE
+	for _, v := range negInputs {
+		_, err := ToUintE(v)
+		assert.Error(t, err, fmt.Sprintf("ToUintE(%v) should error on negative", v))
+	}
+
+	// ToUint64E
+	for _, v := range negInputs {
+		_, err := ToUint64E(v)
+		assert.Error(t, err, fmt.Sprintf("ToUint64E(%v) should error on negative", v))
+	}
+
+	// ToUint32E
+	for _, v := range negInputs {
+		_, err := ToUint32E(v)
+		assert.Error(t, err, fmt.Sprintf("ToUint32E(%v) should error on negative", v))
+	}
+
+	// ToUint16E
+	for _, v := range negInputs {
+		_, err := ToUint16E(v)
+		assert.Error(t, err, fmt.Sprintf("ToUint16E(%v) should error on negative", v))
+	}
+
+	// ToUint8E
+	for _, v := range negInputs {
+		_, err := ToUint8E(v)
+		assert.Error(t, err, fmt.Sprintf("ToUint8E(%v) should error on negative", v))
+	}
+}
