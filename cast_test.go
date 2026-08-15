@@ -1293,3 +1293,14 @@ func TestToDurationE(t *testing.T) {
 		assert.Equal(t, test.expect, v, errmsg)
 	}
 }
+
+func TestToTimeInDefaultLocation(t *testing.T) {
+	loc, _ := time.LoadLocation("America/New_York")
+	result, err := ToTimeInDefaultLocationE("2016-01-01", loc)
+	if err != nil {
+		t.Fatalf("ToTimeInDefaultLocationE: unexpected error %v", err)
+	}
+	if result.Location() != loc {
+		t.Errorf("ToTimeInDefaultLocationE: expected NYC timezone, got %v", result.Location())
+	}
+}
