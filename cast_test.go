@@ -1285,3 +1285,14 @@ func TestToDurationE(t *testing.T) {
 		assert.Equal(t, test.expect, v, errmsg)
 	}
 }
+
+func TestToStringFromUint64Max(t *testing.T) {
+	var v uint64 = 18446744073709551615
+	result, err := ToStringE(v)
+	if err != nil {
+		t.Fatalf("ToStringE(uint64 max): unexpected error %v", err)
+	}
+	if result != "18446744073709551615" {
+		t.Errorf("ToStringE(uint64 max): expected '18446744073709551615', got %q", result)
+	}
+}
