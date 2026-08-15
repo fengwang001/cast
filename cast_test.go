@@ -42,3 +42,22 @@ func TestMaps(t *testing.T) {
 	var taxonomies = map[interface{}]interface{}{"tag": "tags", "group": "groups"}
 	assert.Equal(t, ToStringMap(taxonomies), map[string]interface{}{"tag": "tags", "group": "groups"})
 }
+
+func TestToBoolStringCases(t *testing.T) {
+	assert.Equal(t, false, ToBool(0))
+	assert.Equal(t, false, ToBool(nil))
+	assert.Equal(t, false, ToBool("false"))
+	assert.Equal(t, false, ToBool("FALSE"))
+	assert.Equal(t, false, ToBool("False"))
+	assert.Equal(t, false, ToBool("f"))
+	assert.Equal(t, false, ToBool("F"))
+	assert.Equal(t, false, ToBool(false))
+	assert.Equal(t, false, ToBool("foo"))
+	assert.Equal(t, true, ToBool("true"))
+	assert.Equal(t, true, ToBool("TRUE"))
+	assert.Equal(t, true, ToBool("True"))
+	assert.Equal(t, true, ToBool("t"))
+	assert.Equal(t, true, ToBool("T"))
+	assert.Equal(t, true, ToBool(1))
+	assert.Equal(t, true, ToBool(true))
+}
