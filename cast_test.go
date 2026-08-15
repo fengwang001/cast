@@ -1181,3 +1181,15 @@ func TestToDurationE(t *testing.T) {
 		assert.Equal(t, test.expect, v, errmsg)
 	}
 }
+
+func TestToStringMapStringSliceFromJSON(t *testing.T) {
+	jsonStr := `{"key 1": ["value 1"], "key 2": ["value 2", "value 3"]}`
+	result := ToStringMapStringSlice(jsonStr)
+	if len(result) != 2 {
+		t.Errorf("expected 2 keys, got %d", len(result))
+		return
+	}
+	if result["key 1"][0] != "value 1" {
+		t.Errorf("key 1 expected [value 1], got %v", result["key 1"])
+	}
+}
