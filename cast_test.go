@@ -1221,3 +1221,14 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToUint64FromLargeString(t *testing.T) {
+	// strings that exceed max int64 should parse correctly via ParseUint, not ParseInt
+	result, err := ToUint64E("18446744073709551615")
+	if err != nil {
+		t.Errorf("ToUint64E(MaxUint64 string): unexpected error %v", err)
+	}
+	if result != 18446744073709551615 {
+		t.Errorf("ToUint64E(MaxUint64 string): expected 18446744073709551615, got %d", result)
+	}
+}
