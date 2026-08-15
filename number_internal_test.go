@@ -89,3 +89,13 @@ func BenchmarkDecimal(b *testing.B) {
 		})
 	}
 }
+
+func TestResolveAliasCompiles(t *testing.T) {
+	// At base 633e5d09, alias.go doesn't exist, so resolveAlias is undefined.
+	// This test verifies resolveAlias can be called after alias.go is added.
+	i, ok := resolveAlias(42)
+	// 42 is not an alias, so resolveAlias should return false
+	if ok {
+		t.Errorf("resolveAlias(42): expected ok=false, got ok=true, i=%v", i)
+	}
+}
