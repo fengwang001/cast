@@ -366,3 +366,13 @@ func BenchmarkNumber(b *testing.B) {
 		})
 	}
 }
+
+func TestToIntFromFloatString(t *testing.T) {
+	result, err := cast.ToIntE("3.14")
+	if err != nil {
+		t.Fatalf("ToIntE(3.14): unexpected error %v", err)
+	}
+	if result != 3 {
+		t.Errorf("ToIntE(3.14): expected 3, got %d", result)
+	}
+}
