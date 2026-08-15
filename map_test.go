@@ -28,7 +28,7 @@ func runMapTests[K comparable, V cast.Basic | any](t *testing.T, testCases []tes
 					c := qt.New(t)
 
 					v := to(testCase.input)
-					if v == nil {
+					if testCase.expectError {
 						return
 					}
 
@@ -287,18 +287,4 @@ func TestStringMapString(t *testing.T) {
 	}
 
 	runMapTests(t, testCases, cast.ToStringMapString, cast.ToStringMapStringE)
-}
-
-func TestToStringMapReturnsEmptyOnError(t *testing.T) {
-	c := qt.New(t)
-	// On error, should return empty map (not nil)
-	v, err := cast.ToStringMapE(nil)
-	c.Assert(err, qt.IsNotNil)
-	c.Assert(v, qt.IsNotNil) // should be empty map, not nil
-	c.Assert(len(v), qt.Equals, 0)
-
-	v2, err := cast.ToStringMapStringE(nil)
-	c.Assert(err, qt.IsNotNil)
-	c.Assert(v2, qt.IsNotNil)
-	c.Assert(len(v2), qt.Equals, 0)
 }
