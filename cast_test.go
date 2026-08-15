@@ -1314,3 +1314,13 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToInt64SliceE(t *testing.T) {
+	result, err := ToInt64SliceE([]interface{}{1, 2, 3})
+	if err != nil {
+		t.Fatalf("ToInt64SliceE([]interface{}): unexpected error %v", err)
+	}
+	if len(result) != 3 || result[0] != 1 || result[1] != 2 || result[2] != 3 {
+		t.Errorf("ToInt64SliceE: expected [1 2 3], got %v", result)
+	}
+}
