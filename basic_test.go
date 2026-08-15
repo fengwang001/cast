@@ -150,3 +150,16 @@ type fu struct {
 func (x fu) Error() string {
 	return x.val
 }
+
+func TestToStringFromMultiPointer(t *testing.T) {
+	// **int should be castable to string via double pointer dereference
+	v := 42
+	ptr := &v
+	result, err := cast.ToStringE(&ptr)
+	if err != nil {
+		t.Fatalf("ToStringE(**int): unexpected error %v", err)
+	}
+	if result != "42" {
+		t.Errorf("ToStringE(**int): expected '42', got %q", result)
+	}
+}
