@@ -181,3 +181,22 @@ func TestToDuration(t *testing.T) {
 	assert.Equal(t, ToDuration(ai), a)
 	assert.Equal(t, ToDuration(bf), b)
 }
+
+func TestToDurationFromInt32(t *testing.T) {
+	// int32(5) should produce time.Duration(5), not zero
+	result, err := ToDurationE(int32(5))
+	if err != nil {
+		t.Fatalf("ToDurationE(int32(5)): unexpected error %v", err)
+	}
+	if result != 5 {
+		t.Errorf("ToDurationE(int32(5)): expected 5, got %v", result)
+	}
+	// plain number string without unit should parse as nanoseconds
+	result2, err2 := ToDurationE("5")
+	if err2 != nil {
+		t.Fatalf("ToDurationE(\"5\"): unexpected error %v", err2)
+	}
+	if result2 != 5 {
+		t.Errorf("ToDurationE(\"5\"): expected 5, got %v", result2)
+	}
+}
