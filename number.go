@@ -529,5 +529,11 @@ func trimDecimal(s string) string {
 		s = s[:i]
 	}
 
+	// A leading decimal point (e.g. ".5") or a lone sign (e.g. "-.5",
+	// "+.5") leaves an empty integer part, which is equivalent to 0.
+	if s == "" || s == "+" || s == "-" {
+		return "0"
+	}
+
 	return s
 }
