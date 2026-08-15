@@ -1221,3 +1221,16 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+type myFloat64Provider struct{ v float64 }
+func (m myFloat64Provider) Float64() float64 { return m.v }
+
+func TestToFloat64FromFloat64Provider(t *testing.T) {
+	result, err := ToFloat64E(myFloat64Provider{v: 3.14})
+	if err != nil {
+		t.Fatalf("ToFloat64E(float64Provider): unexpected error %v", err)
+	}
+	if result != 3.14 {
+		t.Errorf("ToFloat64E(float64Provider): expected 3.14, got %v", result)
+	}
+}
