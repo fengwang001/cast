@@ -1460,3 +1460,27 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestDateParseWithTimezone(t *testing.T) {
+	// Date string with numeric timezone offset (without colon) should parse correctly
+	v1, err := ToTimeE("2016-03-06 15:28:01 +0900")
+	if err != nil {
+		t.Errorf("ToTimeE failed for +0900 format: %v", err)
+		return
+	}
+	expected1 := time.Date(2016, 3, 6, 6, 28, 1, 0, time.UTC)
+	if !v1.UTC().Equal(expected1) {
+		t.Errorf("ToTimeE(2016-03-06 15:28:01 +0900): expected %v, got %v", expected1, v1.UTC())
+	}
+
+	// Date string with numeric timezone offset (with colon) should also parse correctly
+	v2, err := ToTimeE("2016-03-06 15:28:01 +09:00")
+	if err != nil {
+		t.Errorf("ToTimeE failed for +09:00 format: %v", err)
+		return
+	}
+	expected2 := time.Date(2016, 3, 6, 6, 28, 1, 0, time.UTC)
+	if !v2.UTC().Equal(expected2) {
+		t.Errorf("ToTimeE(2016-03-06 15:28:01 +09:00): expected %v, got %v", expected2, v2.UTC())
+	}
+}
