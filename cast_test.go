@@ -1206,3 +1206,14 @@ func TestToDurationE(t *testing.T) {
 		assert.Equal(t, test.expect, v, errmsg)
 	}
 }
+
+func TestToTimeFromRFC3339NoTZColon(t *testing.T) {
+	// RFC3339 without timezone hh:mm colon: "2006-01-02T15:04:05-0700"
+	result, err := ToTimeE("2018-10-21T20:03:01+0200")
+	if err != nil {
+		t.Fatalf("ToTimeE(RFC3339 no TZ colon): unexpected error %v", err)
+	}
+	if result.Year() != 2018 || result.Month() != 10 || result.Day() != 21 {
+		t.Errorf("ToTimeE(RFC3339 no TZ colon): expected 2018-10-21, got %v", result)
+	}
+}
