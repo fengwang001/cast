@@ -177,3 +177,25 @@ func TestToDuration(t *testing.T) {
 	assert.Equal(t, ToDuration(ai), a)
 	assert.Equal(t, ToDuration(bf), b)
 }
+
+func TestToStringMapStringSliceFromInterface(t *testing.T) {
+	// map[string]interface{} where values are []string should convert correctly
+	input := map[string]interface{}{
+		"key 1": []string{"value 1"},
+		"key 2": []string{"value 2"},
+	}
+	expected := map[string][]string{
+		"key 1": {"value 1"},
+		"key 2": {"value 2"},
+	}
+	result := ToStringMapStringSlice(input)
+	if len(result) != len(expected) {
+		t.Errorf("ToStringMapStringSlice: expected len %d, got %d", len(expected), len(result))
+		return
+	}
+	for k, v := range expected {
+		if len(result[k]) != len(v) || result[k][0] != v[0] {
+			t.Errorf("ToStringMapStringSlice[%s]: expected %v, got %v", k, v, result[k])
+		}
+	}
+}
