@@ -1291,3 +1291,12 @@ func TestToDurationE(t *testing.T) {
 		assert.Equal(t, test.expect, v, errmsg)
 	}
 }
+
+func TestToStringSliceFromErrorSlice(t *testing.T) {
+	var e1 error = fmt.Errorf("error a")
+	var e2 error = fmt.Errorf("error b")
+	result := ToStringSlice([]error{e1, e2})
+	if len(result) != 2 || result[0] != "error a" || result[1] != "error b" {
+		t.Errorf("expected [error a error b], got %v", result)
+	}
+}
