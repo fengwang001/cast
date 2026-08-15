@@ -1227,3 +1227,14 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToStringMapFromInterfaceMap(t *testing.T) {
+	input := map[interface{}]interface{}{"a": "hello", "b": "world"}
+	result, err := ToStringMapStringE(input)
+	if err != nil {
+		t.Fatalf("ToStringMapStringE: unexpected error %v", err)
+	}
+	if result["a"] != "hello" || result["b"] != "world" {
+		t.Errorf("ToStringMapStringE: expected map[a:hello b:world], got %v", result)
+	}
+}
