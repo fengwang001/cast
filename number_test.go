@@ -433,3 +433,15 @@ func BenchmarkNumber(b *testing.B) {
 		})
 	}
 }
+
+type MyInt int
+
+func TestToIntFromAlias(t *testing.T) {
+	result, err := cast.ToIntE(MyInt(42))
+	if err != nil {
+		t.Fatalf("ToIntE(MyInt(42)): unexpected error %v", err)
+	}
+	if result != 42 {
+		t.Errorf("ToIntE(MyInt(42)): expected 42, got %d", result)
+	}
+}
