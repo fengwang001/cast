@@ -1221,3 +1221,21 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToUint64ELargeValues(t *testing.T) {
+	// Max uint64 value as string should parse correctly
+	v, err := ToUint64E("18446744073709551615")
+	if err != nil {
+		t.Errorf("ToUint64E(max uint64 string): expected no error, got: %v", err)
+		return
+	}
+	if v != 18446744073709551615 {
+		t.Errorf("ToUint64E(max uint64 string): expected 18446744073709551615, got %d", v)
+	}
+
+	// Value exceeding uint64 max should return error
+	_, err = ToUint64E("18446744073709551616")
+	if err == nil {
+		t.Errorf("ToUint64E(overflow string): expected error, got nil")
+	}
+}
