@@ -1221,3 +1221,15 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToStringSliceFromUintSlice(t *testing.T) {
+	result := ToStringSlice([]uint{1, 2})
+	if len(result) != 2 || result[0] != "1" || result[1] != "2" {
+		t.Errorf("expected [1 2], got %v", result)
+	}
+
+	result2 := ToStringSlice([]uint64{100, 200})
+	if len(result2) != 2 || result2[0] != "100" {
+		t.Errorf("expected [100 200], got %v", result2)
+	}
+}
