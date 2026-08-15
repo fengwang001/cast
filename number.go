@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -391,7 +392,7 @@ func parseNumber[T Number](s string) (T, error) {
 }
 
 func parseInt[T integer](s string) (T, error) {
-	v, err := strconv.ParseInt(trimZeroDecimal(s), 0, 0)
+	v, err := strconv.ParseInt(trimDecimal(s), 0, 0)
 	if err != nil {
 		return 0, err
 	}
@@ -400,7 +401,7 @@ func parseInt[T integer](s string) (T, error) {
 }
 
 func parseUint[T unsigned](s string) (T, error) {
-	v, err := strconv.ParseUint(trimZeroDecimal(s), 0, 0)
+	v, err := strconv.ParseUint(trimDecimal(s), 0, 0)
 	if err != nil {
 		return 0, err
 	}
@@ -503,6 +504,14 @@ func trimZeroDecimal(s string) string {
 		default:
 			return s
 		}
+	}
+	return s
+}
+
+// trimDecimal trims the decimal part of a float string for integer parsing.
+func trimDecimal(s string) string {
+	if i := strings.Index(s, "."); i >= 0 {
+		s = s[:i]
 	}
 	return s
 }

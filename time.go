@@ -29,7 +29,9 @@ func ToTimeInDefaultLocationE(i interface{}, location *time.Location) (tim time.
 	case string:
 		return StringToDateInDefaultLocation(v, location)
 	case json.Number:
-		s, err1 := ToInt64E(v)
+		// Use v.Int64() directly to avoid float-string truncation from ToInt64E
+		v = json.Number(trimZeroDecimal(string(v)))
+		s, err1 := v.Int64()
 		if err1 != nil {
 			return time.Time{}, fmt.Errorf("unable to cast %#v of type %T to Time", i, i)
 		}
