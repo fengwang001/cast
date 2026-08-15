@@ -1182,3 +1182,22 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToBoolMultipleIntegerTypes(t *testing.T) {
+	c := qt.New(t)
+	// int64/32/16/8 zero values should be false
+	c.Assert(ToBool(int64(0)), qt.Equals, false)
+	c.Assert(ToBool(int32(0)), qt.Equals, false)
+	c.Assert(ToBool(int16(0)), qt.Equals, false)
+	c.Assert(ToBool(int8(0)), qt.Equals, false)
+	// uint zero values should be false
+	c.Assert(ToBool(uint(0)), qt.Equals, false)
+	c.Assert(ToBool(uint64(0)), qt.Equals, false)
+	c.Assert(ToBool(uint32(0)), qt.Equals, false)
+	c.Assert(ToBool(uint16(0)), qt.Equals, false)
+	c.Assert(ToBool(uint8(0)), qt.Equals, false)
+	// non-zero values should be true
+	c.Assert(ToBool(int64(1)), qt.Equals, true)
+	c.Assert(ToBool(int32(1)), qt.Equals, true)
+	c.Assert(ToBool(uint64(1)), qt.Equals, true)
+}
