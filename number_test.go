@@ -369,3 +369,26 @@ func BenchmarkNumber(b *testing.B) {
 		})
 	}
 }
+
+func TestEmptyStringToNumberE(t *testing.T) {
+	_, err := cast.ToIntE("")
+	if err != nil {
+		t.Errorf("ToIntE empty: expected no error, got: %v", err)
+	}
+	v, _ := cast.ToIntE("")
+	if v != 0 {
+		t.Errorf("ToIntE empty: expected 0, got %d", v)
+	}
+	_, err = cast.ToFloat64E("")
+	if err != nil {
+		t.Errorf("ToFloat64E empty: expected no error, got: %v", err)
+	}
+	_, err = cast.ToUintE("")
+	if err != nil {
+		t.Errorf("ToUintE empty: expected no error, got: %v", err)
+	}
+	u, _ := cast.ToUintE("")
+	if u != 0 {
+		t.Errorf("ToUintE empty: expected 0, got %d", u)
+	}
+}
