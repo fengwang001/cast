@@ -1227,3 +1227,13 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToBoolSliceFromInterfaceSlice(t *testing.T) {
+	result, err := ToBoolSliceE([]interface{}{true, false, true})
+	if err != nil {
+		t.Fatalf("ToBoolSliceE: unexpected error %v", err)
+	}
+	if len(result) != 3 || result[0] != true || result[1] != false || result[2] != true {
+		t.Errorf("ToBoolSliceE: expected [true false true], got %v", result)
+	}
+}
