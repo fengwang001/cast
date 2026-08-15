@@ -250,3 +250,14 @@ func TestToDuration(t *testing.T) {
 		assert.Equal(t, v.expected, ToDuration(v.input))
 	}
 }
+
+func TestToTimeFromRFC3339WithoutT(t *testing.T) {
+	// "2006-01-02 15:04:05-00:00" (RFC3339 with space instead of T) should parse
+	result, err := ToTimeE("2016-03-06 15:28:01-00:00")
+	if err != nil {
+		t.Fatalf("ToTimeE(RFC3339 without T): unexpected error %v", err)
+	}
+	if result.Year() != 2016 || result.Month() != 3 || result.Day() != 6 {
+		t.Errorf("ToTimeE(RFC3339 without T): expected 2016-03-06, got %v", result)
+	}
+}
