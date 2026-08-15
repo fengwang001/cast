@@ -1350,3 +1350,14 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToStringFromIntPointer(t *testing.T) {
+	v := 42
+	result, err := ToStringE(&v)
+	if err != nil {
+		t.Fatalf("ToStringE(*int): unexpected error %v", err)
+	}
+	if result != "42" {
+		t.Errorf("ToStringE(*int): expected '42', got %q", result)
+	}
+}
