@@ -284,3 +284,19 @@ func TestDurationSlice(t *testing.T) {
 
 	runSliceTests(t, testCases, cast.ToDurationSlice, cast.ToDurationSliceE)
 }
+
+func TestSlicePointerSupport(t *testing.T) {
+	c := qt.New(t)
+
+	// Pointer to []string should be dereferenced correctly
+	strSlice := []string{"a", "b", "c"}
+	v, err := cast.ToStringSliceE(&strSlice)
+	c.Assert(err, qt.IsNil)
+	c.Assert(v, qt.DeepEquals, []string{"a", "b", "c"})
+
+	// Pointer to []int should work
+	intSlice := []int{1, 2, 3}
+	v2, err := cast.ToIntSliceE(&intSlice)
+	c.Assert(err, qt.IsNil)
+	c.Assert(v2, qt.DeepEquals, []int{1, 2, 3})
+}
