@@ -439,3 +439,35 @@ func BenchmarkNumber(b *testing.B) {
 		})
 	}
 }
+
+func TestFloatStringToInt(t *testing.T) {
+	// Float string like "10.0" should cast to integer 10
+	v, err := cast.ToIntE("10.0")
+	if err != nil {
+		t.Errorf("ToIntE(10.0): expected no error, got: %v", err)
+		return
+	}
+	if v != 10 {
+		t.Errorf("ToIntE(10.0): expected 10, got %d", v)
+	}
+
+	// Float string "+8." should cast to integer 8
+	v2, err := cast.ToIntE("+8.")
+	if err != nil {
+		t.Errorf("ToIntE(+8.): expected no error, got: %v", err)
+		return
+	}
+	if v2 != 8 {
+		t.Errorf("ToIntE(+8.): expected 8, got %d", v2)
+	}
+
+	// Float string with only decimals ".5" should cast to integer 0
+	v3, err := cast.ToIntE(".5")
+	if err != nil {
+		t.Errorf("ToIntE(.5): expected no error, got: %v", err)
+		return
+	}
+	if v3 != 0 {
+		t.Errorf("ToIntE(.5): expected 0, got %d", v3)
+	}
+}
