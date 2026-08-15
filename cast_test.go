@@ -62,3 +62,10 @@ func TestToBool(t *testing.T) {
 	assert.Equal(t, ToBool(1), true)
 	assert.Equal(t, ToBool(true), true)
 }
+
+func TestToBoolNegativeNumber(t *testing.T) {
+	// Negative numbers should be true (non-zero)
+	if got := ToBool(-1); got != true {
+		t.Errorf("ToBool(-1): expected true, got %v", got)
+	}
+}
