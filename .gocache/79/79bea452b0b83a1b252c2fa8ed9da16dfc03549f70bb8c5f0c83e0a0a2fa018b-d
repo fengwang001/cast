@@ -1,0 +1,15 @@
+./basic.go
+./cast.go
+./indirect.go
+./map.go
+./number.go
+./slice.go
+./time.go
+./timeformattype_string.go
+./zz_generated.go
+./basic_test.go
+./indirect_test.go
+./map_test.go
+./number_internal_test.go
+./slice_test.go
+./time_test.go

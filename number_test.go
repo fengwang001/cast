@@ -210,6 +210,8 @@ func generateNumberTestCases(samples []any) []testCase {
 		{true, one, false},
 		{false, zero, false},
 		{"8", eight, false},
+		{"8.31", eightPoint31, false},
+		{"-8.31", eightPoint31Negative, isUint},
 		{"", zero, false},
 		{nil, zero, false},
 
