@@ -1210,3 +1210,14 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToTimeDateOnlyPerf(t *testing.T) {
+	// Verify "2006-01-02" format parses correctly
+	result, err := ToTimeE("2023-01-15")
+	if err != nil {
+		t.Fatalf("ToTimeE(2023-01-15): unexpected error %v", err)
+	}
+	if result.Year() != 2023 || result.Month() != 1 || result.Day() != 15 {
+		t.Errorf("ToTimeE(2023-01-15): expected 2023-01-15, got %v", result)
+	}
+}
