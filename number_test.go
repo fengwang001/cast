@@ -365,3 +365,22 @@ func BenchmarkNumber(b *testing.B) {
 		})
 	}
 }
+
+func TestEmptyJsonNumberToNumber(t *testing.T) {
+	// Empty json.Number should cast to 0 without error
+	v, err := cast.ToIntE(json.Number(""))
+	if err != nil {
+		t.Errorf("ToIntE(json.Number empty): expected no error, got: %v", err)
+	}
+	if v != 0 {
+		t.Errorf("ToIntE(json.Number empty): expected 0, got %d", v)
+	}
+
+	v2, err := cast.ToFloat64E(json.Number(""))
+	if err != nil {
+		t.Errorf("ToFloat64E(json.Number empty): expected no error, got: %v", err)
+	}
+	if v2 != 0 {
+		t.Errorf("ToFloat64E(json.Number empty): expected 0, got %v", v2)
+	}
+}
