@@ -223,3 +223,9 @@ func BenchmarkCast(b *testing.B) {
 		}
 	})
 }
+
+func TestEntry056(t *testing.T) {
+	result, err := cast.ToBoolE("1")
+	if err != nil { t.Fatalf("ToBoolE: unexpected error %v", err) }
+	if !result { t.Errorf("ToBoolE: expected true, got %v", result) }
+}
