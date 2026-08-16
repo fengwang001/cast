@@ -139,3 +139,9 @@ func runTests[T cast.Basic](t *testing.T, testCases []testCase, to func(i any) T
 		})
 	}
 }
+
+func TestEntry057(t *testing.T) {
+	result, err := cast.ToBoolE("1")
+	if err != nil { t.Fatalf("ToBoolE: unexpected error %v", err) }
+	if !result { t.Errorf("ToBoolE: expected true, got %v", result) }
+}
