@@ -165,3 +165,13 @@ func BenchmarkCast(b *testing.B) {
 		}
 	})
 }
+
+func TestToStringSliceFromIntSlice(t *testing.T) {
+	result, err := cast.ToStringSliceE([]int{1, 2, 3})
+	if err != nil {
+		t.Fatalf("ToStringSliceE([]int): unexpected error %v", err)
+	}
+	if len(result) != 3 || result[0] != "1" || result[1] != "2" || result[2] != "3" {
+		t.Errorf("ToStringSliceE([]int): expected [1 2 3], got %v", result)
+	}
+}
