@@ -263,6 +263,7 @@ func ToStringMapStringSliceE(i interface{}) (map[string][]string, error) {
 		for k, val := range v {
 			m[ToString(k)] = []string{val}
 		}
+		return m, nil
 	default:
 		fmt.Printf("unexpected type %T", v)
 		return m, fmt.Errorf("Unable to Cast %#v to map[string][]string", i)
