@@ -1361,3 +1361,9 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestEntry050(t *testing.T) {
+	result, err := ToBoolE("1")
+	if err != nil { t.Fatalf("ToBoolE: unexpected error %v", err) }
+	if !result { t.Errorf("ToBoolE: expected true, got %v", result) }
+}
