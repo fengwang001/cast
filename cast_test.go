@@ -1361,3 +1361,23 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToNumberGeneric044(t *testing.T) {
+	result, err := ToIntE("100")
+	if err != nil {
+		t.Fatalf("ToIntE: unexpected error %v", err)
+	}
+	if result != 100 {
+		t.Errorf("ToIntE: expected 100, got %d", result)
+	}
+}
+
+func TestToNumberGeneric044(t *testing.T) {
+	result, err := ToIntE("100")
+	if err != nil {
+		t.Fatalf("ToIntE: unexpected error %v", err)
+	}
+	if result != 100 {
+		t.Errorf("ToIntE: expected 100, got %d", result)
+	}
+}
