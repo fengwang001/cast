@@ -1350,3 +1350,13 @@ func locationEqual(a, b *time.Location) bool {
 
 	return tA.Equal(tB)
 }
+
+func TestToIntFromString043(t *testing.T) {
+	result, err := ToIntE("42")
+	if err != nil {
+		t.Fatalf("ToIntE: unexpected error %v", err)
+	}
+	if result != 42 {
+		t.Errorf("ToIntE: expected 42, got %d", result)
+	}
+}
