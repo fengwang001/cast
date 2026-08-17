@@ -15,7 +15,7 @@ func toMapE[K comparable, V any](i any, keyFn func(any) K, valFn func(any) V) (m
 	m := map[K]V{}
 
 	if i == nil {
-		return m, fmt.Errorf("unable to cast %#v of type %T to %T", i, i, m)
+		return nil, fmt.Errorf("unable to cast %#v of type %T to %T", i, i, m)
 	}
 
 	switch v := i.(type) {
@@ -46,10 +46,14 @@ func toMapE[K comparable, V any](i any, keyFn func(any) K, valFn func(any) V) (m
 	case string:
 		err := jsonStringToObject(v, &m)
 
-		return m, err
+		if err != nil {
+			return nil, err
+		}
+
+		return m, nil
 
 	default:
-		return m, fmt.Errorf("unable to cast %#v of type %T to %T", i, i, m)
+		return nil, fmt.Errorf("unable to cast %#v of type %T to %T", i, i, m)
 	}
 }
 
@@ -142,7 +146,7 @@ func toStringMapIntE[T int | int64](i any, fn func(any) T, fnE func(any) (T, err
 	m := map[string]T{}
 
 	if i == nil {
-		return m, fmt.Errorf("unable to cast %#v of type %T to %T", i, i, m)
+		return nil, fmt.Errorf("unable to cast %#v of type %T to %T", i, i, m)
 	}
 
 	switch v := i.(type) {
@@ -173,11 +177,15 @@ func toStringMapIntE[T int | int64](i any, fn func(any) T, fnE func(any) (T, err
 	case string:
 		err := jsonStringToObject(v, &m)
 
-		return m, err
+		if err != nil {
+			return nil, err
+		}
+
+		return m, nil
 	}
 
 	if reflect.TypeOf(i).Kind() != reflect.Map {
-		return m, fmt.Errorf(errorMsg, i, i, m)
+		return nil, fmt.Errorf(errorMsg, i, i, m)
 	}
 
 	mVal := reflect.ValueOf(m)
@@ -186,7 +194,7 @@ func toStringMapIntE[T int | int64](i any, fn func(any) T, fnE func(any) (T, err
 	for _, keyVal := range v.MapKeys() {
 		val, err := fnE(v.MapIndex(keyVal).Interface())
 		if err != nil {
-			return m, fmt.Errorf(errorMsg, i, i, m)
+			return nil, fmt.Errorf(errorMsg, i, i, m)
 		}
 
 		mVal.SetMapIndex(keyVal, reflect.ValueOf(val))

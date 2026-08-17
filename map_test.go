@@ -289,3 +289,23 @@ func TestToStringMapStringE(t *testing.T) {
 		c.Assert(v, qt.DeepEquals, test.expect, errmsg)
 	}
 }
+
+func TestToStringMapStringNilReturnsNil(t *testing.T) {
+	result, err := ToStringMapStringE(nil)
+	if err == nil {
+		t.Fatal("expected error for nil input, got nil")
+	}
+	if result != nil {
+		t.Fatalf("expected nil map on error, got %v", result)
+	}
+}
+
+func TestToStringMapIntNilReturnsNil(t *testing.T) {
+	result, err := ToStringMapIntE(nil)
+	if err == nil {
+		t.Fatal("expected error for nil input, got nil")
+	}
+	if result != nil {
+		t.Fatalf("expected nil map on error, got %v", result)
+	}
+}
